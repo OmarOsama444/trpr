@@ -1,0 +1,82 @@
+version: '3.9'
+
+services:
+  trpr.database:
+    image: postgres
+    container_name: trpr.Database
+    environment:
+      - POSTGRES_DB=trpr
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./containers/postgresql/data/:/var/lib/postgresql/18/data
+    ports:
+      - "15432:5432"
+    mem_limit: 256m
+    cpus: 0.25
+
+  trpr.identity.database:
+    image: postgres
+    container_name: trpr.identity.database
+    environment:
+      - POSTGRES_DB=trpr_identity
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./containers/postgresql/identity_data/:/var/lib/postgresql/18/data
+    ports:
+      - "25433:5432"
+    mem_limit: 256m
+    cpus: 0.25
+
+  trpr.identity:
+    image: quay.io/keycloak/keycloak:26.3.2
+    container_name: trpr.Identity
+    command: start-dev --import-realm
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_DB=postgres
+      - KC_DB_URL=jdbc:postgresql://trpr.identity.database:5432/trpr_identity?currentSchema=public
+      - KC_DB_USERNAME=postgres
+      - KC_DB_PASSWORD=postgres
+      - KC_HEALTH_ENABLED=true
+      - KC_METRICS_ENABLED=true
+    depends_on:
+      - trpr.database
+    volumes:
+      - ./containers/keycloak/data:/opt/keycloak/data
+      - ./files:/opt/keycloak/data/import
+    ports:
+      - 18080:8080
+      - 19000:9000
+    mem_limit: 1g
+    cpus: 1.0
+
+  trpr.gateway:
+    build:
+      context: ./GateWay
+      dockerfile: Dockerfile
+    container_name: trpr.gateway
+    env_file:
+      - .env
+    ports:
+      - "5000:8080"
+
+  trpr.backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: trpr.backend
+    env_file:
+      - .env
+    ports:
+      - "5001:8080"
+
+  trpr.redis:
+    image: redis:7.0-alpine
+    container_name: trpr.Redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./containers/redis/data:/data
