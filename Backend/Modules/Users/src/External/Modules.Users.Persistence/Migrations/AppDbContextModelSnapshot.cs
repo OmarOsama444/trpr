@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Persistence.Migrations
+namespace Modules.Users.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
@@ -22,220 +22,7 @@ namespace Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Entities.Chat", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<bool>("Active")
-                        .HasColumnType("boolean")
-                        .HasColumnName("active");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.HasKey("Id")
-                        .HasName("pk_chat");
-
-                    b.ToTable("chat", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatMessage", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<Guid>("ChatId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("chat_id");
-
-                    b.Property<DateTime>("LastStatusUpdateOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("last_status_update_on_utc");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("message");
-
-                    b.Property<Guid>("SenderUserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("sender_user_id");
-
-                    b.Property<DateTime>("SentOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("sent_on_utc");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer")
-                        .HasColumnName("status");
-
-                    b.HasKey("Id")
-                        .HasName("pk_chat_message");
-
-                    b.HasIndex("ChatId")
-                        .HasDatabaseName("ix_chat_message_chat_id");
-
-                    b.HasIndex("SenderUserId")
-                        .HasDatabaseName("ix_chat_message_sender_user_id");
-
-                    b.ToTable("chat_message", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatRequest", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.Property<Guid>("FromUserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("from_user_id");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("message");
-
-                    b.Property<Guid>("ToUserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("to_user_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_chat_request");
-
-                    b.HasIndex("FromUserId")
-                        .HasDatabaseName("ix_chat_request_from_user_id");
-
-                    b.HasIndex("ToUserId")
-                        .HasDatabaseName("ix_chat_request_to_user_id");
-
-                    b.ToTable("chat_request", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatUser", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<Guid>("ChatId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("chat_id");
-
-                    b.Property<bool>("IsAdmin")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_admin");
-
-                    b.Property<bool>("IsOwner")
-                        .HasColumnType("boolean")
-                        .HasColumnName("is_owner");
-
-                    b.Property<DateTime>("JoinedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("joined_on_utc");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("user_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_chat_user");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_chat_user_user_id");
-
-                    b.HasIndex("ChatId", "UserId")
-                        .IsUnique()
-                        .HasDatabaseName("ix_chat_user_chat_id_user_id");
-
-                    b.ToTable("chat_user", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.Comment", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("text")
-                        .HasColumnName("id");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("content");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.Property<string>("ParentId")
-                        .HasColumnType("text")
-                        .HasColumnName("parent_id");
-
-                    b.Property<Guid>("PostId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("post_id");
-
-                    b.Property<string>("UserFullName")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("user_full_name");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("user_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_comments");
-
-                    b.HasIndex("ParentId")
-                        .HasDatabaseName("ix_comments_parent_id");
-
-                    b.HasIndex("PostId")
-                        .HasDatabaseName("ix_comments_post_id");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_comments_user_id");
-
-                    b.ToTable("comments", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.KgmEntity", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Dolphone")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("dolphone");
-
-                    b.HasKey("Id")
-                        .HasName("pk_kgm_entities");
-
-                    b.HasIndex("Dolphone")
-                        .IsUnique()
-                        .HasDatabaseName("ix_kgm_entities_dolphone");
-
-                    b.ToTable("kgm_entities", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.Outbox.OutboxConsumerMessage", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.Outbox.OutboxConsumerMessage", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
@@ -251,7 +38,7 @@ namespace Persistence.Migrations
                     b.ToTable("outbox_consumer_messages", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.Outbox.OutboxMessage", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.Outbox.OutboxMessage", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -291,116 +78,11 @@ namespace Persistence.Migrations
                     b.ToTable("outbox_messages", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.Post", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("content");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.Property<string>("Embeddings")
-                        .IsRequired()
-                        .HasColumnType("jsonb")
-                        .HasColumnName("embeddings");
-
-                    b.Property<float>("Rating")
-                        .HasColumnType("real")
-                        .HasColumnName("rating");
-
-                    b.Property<string>("Slug")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("slug");
-
-                    b.Property<string>("Tags")
-                        .IsRequired()
-                        .HasColumnType("jsonb")
-                        .HasColumnName("tags");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("title");
-
-                    b.Property<long>("TotalUsersRated")
-                        .HasColumnType("bigint")
-                        .HasColumnName("total_users_rated");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("user_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_posts");
-
-                    b.HasIndex("Slug")
-                        .IsUnique()
-                        .HasDatabaseName("ix_posts_slug");
-
-                    b.HasIndex("Title")
-                        .HasDatabaseName("ix_posts_title");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_posts_user_id");
-
-                    b.HasIndex("Title", "Content")
-                        .HasDatabaseName("ix_posts_title_content")
-                        .HasAnnotation("Npgsql:TsVectorConfig", "english");
-
-                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("Title", "Content"), "GIN");
-
-                    b.ToTable("posts", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.PostRating", b =>
-                {
-                    b.Property<Guid>("PostId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("post_id");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("user_id");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.Property<byte>("Rating")
-                        .HasColumnType("smallint")
-                        .HasColumnName("rating");
-
-                    b.HasKey("PostId", "UserId")
-                        .HasName("pk_post_ratings");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_post_ratings_user_id");
-
-                    b.ToTable("post_ratings", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.Profile", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.Profile", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
                         .HasColumnName("id");
-
-                    b.Property<int>("AutoAcceptFriend")
-                        .HasColumnType("integer")
-                        .HasColumnName("auto_accept_friend");
-
-                    b.Property<int>("CanRequestFriend")
-                        .HasColumnType("integer")
-                        .HasColumnName("can_request_friend");
 
                     b.HasKey("Id")
                         .HasName("pk_profiles");
@@ -408,7 +90,7 @@ namespace Persistence.Migrations
                     b.ToTable("profiles", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.User", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -462,191 +144,11 @@ namespace Persistence.Migrations
                     b.ToTable("users", (string)null);
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserChatMessage", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.Profile", b =>
                 {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<Guid>("ChatMessageId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("chat_message_id");
-
-                    b.Property<bool>("Relayed")
-                        .HasColumnType("boolean")
-                        .HasColumnName("relayed");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("user_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_user_chat_message");
-
-                    b.HasIndex("ChatMessageId")
-                        .HasDatabaseName("ix_user_chat_message_chat_message_id");
-
-                    b.HasIndex("UserId")
-                        .HasDatabaseName("ix_user_chat_message_user_id");
-
-                    b.ToTable("user_chat_message", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.UserRelation", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
-
-                    b.Property<DateTime>("CreatedOnUtc")
-                        .HasColumnType("timestamp with time zone")
-                        .HasColumnName("created_on_utc");
-
-                    b.Property<Guid>("FromId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("from_id");
-
-                    b.Property<int>("Relation")
-                        .HasColumnType("integer")
-                        .HasColumnName("relation");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer")
-                        .HasColumnName("status");
-
-                    b.Property<Guid>("ToId")
-                        .HasColumnType("uuid")
-                        .HasColumnName("to_id");
-
-                    b.HasKey("Id")
-                        .HasName("pk_user_relations");
-
-                    b.HasIndex("Relation")
-                        .HasDatabaseName("ix_user_relations_relation");
-
-                    b.HasIndex("Status")
-                        .HasDatabaseName("ix_user_relations_status");
-
-                    b.HasIndex("ToId")
-                        .HasDatabaseName("ix_user_relations_to_id");
-
-                    b.HasIndex("FromId", "ToId", "Relation")
-                        .IsUnique()
-                        .HasDatabaseName("ix_user_relations_from_id_to_id_relation");
-
-                    b.ToTable("user_relations", (string)null);
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatMessage", b =>
-                {
-                    b.HasOne("Domain.Entities.Chat", "Chat")
-                        .WithMany("ChatMessages")
-                        .HasForeignKey("ChatId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_chat_message_chat_chat_id");
-
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany("SentMessages")
-                        .HasForeignKey("SenderUserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_chat_message_users_sender_user_id");
-
-                    b.Navigation("Chat");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatUser", b =>
-                {
-                    b.HasOne("Domain.Entities.Chat", "Chat")
-                        .WithMany("ChatUsers")
-                        .HasForeignKey("ChatId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_chat_user_chat_chat_id");
-
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany("ChatUsers")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_chat_user_users_user_id");
-
-                    b.Navigation("Chat");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Comment", b =>
-                {
-                    b.HasOne("Domain.Entities.Comment", "Parent")
-                        .WithMany()
-                        .HasForeignKey("ParentId")
-                        .HasConstraintName("fk_comments_comments_parent_id");
-
-                    b.HasOne("Domain.Entities.Post", "Post")
-                        .WithMany("Comments")
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_comments_posts_post_id");
-
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany("Comments")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_comments_users_user_id");
-
-                    b.Navigation("Parent");
-
-                    b.Navigation("Post");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Post", b =>
-                {
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany("Posts")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_posts_users_user_id");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.PostRating", b =>
-                {
-                    b.HasOne("Domain.Entities.Post", "Post")
-                        .WithMany()
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_post_ratings_posts_post_id");
-
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_post_ratings_users_user_id");
-
-                    b.Navigation("Post");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Profile", b =>
-                {
-                    b.HasOne("Domain.Entities.User", "User")
+                    b.HasOne("Modules.Users.Domain.Entities.User", "User")
                         .WithOne("Profile")
-                        .HasForeignKey("Domain.Entities.Profile", "Id")
+                        .HasForeignKey("Modules.Users.Domain.Entities.Profile", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_profiles_users_id");
@@ -654,81 +156,10 @@ namespace Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Domain.Entities.UserChatMessage", b =>
+            modelBuilder.Entity("Modules.Users.Domain.Entities.User", b =>
                 {
-                    b.HasOne("Domain.Entities.ChatMessage", "ChatMessage")
-                        .WithMany("UserChatMessages")
-                        .HasForeignKey("ChatMessageId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_user_chat_message_chat_message_chat_message_id");
-
-                    b.HasOne("Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_user_chat_message_users_user_id");
-
-                    b.Navigation("ChatMessage");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("Domain.Entities.UserRelation", b =>
-                {
-                    b.HasOne("Domain.Entities.User", "FromUser")
-                        .WithMany("FromUserRelations")
-                        .HasForeignKey("FromId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_user_relations_users_from_id");
-
-                    b.HasOne("Domain.Entities.User", "ToUser")
-                        .WithMany("ToUserRelations")
-                        .HasForeignKey("ToId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_user_relations_users_to_id");
-
-                    b.Navigation("FromUser");
-
-                    b.Navigation("ToUser");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Chat", b =>
-                {
-                    b.Navigation("ChatMessages");
-
-                    b.Navigation("ChatUsers");
-                });
-
-            modelBuilder.Entity("Domain.Entities.ChatMessage", b =>
-                {
-                    b.Navigation("UserChatMessages");
-                });
-
-            modelBuilder.Entity("Domain.Entities.Post", b =>
-                {
-                    b.Navigation("Comments");
-                });
-
-            modelBuilder.Entity("Domain.Entities.User", b =>
-                {
-                    b.Navigation("ChatUsers");
-
-                    b.Navigation("Comments");
-
-                    b.Navigation("FromUserRelations");
-
-                    b.Navigation("Posts");
-
                     b.Navigation("Profile")
                         .IsRequired();
-
-                    b.Navigation("SentMessages");
-
-                    b.Navigation("ToUserRelations");
                 });
 #pragma warning restore 612, 618
         }
